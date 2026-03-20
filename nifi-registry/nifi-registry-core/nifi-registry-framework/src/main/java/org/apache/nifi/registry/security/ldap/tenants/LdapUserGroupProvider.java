@@ -59,6 +59,7 @@ import java.io.IOException;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -449,10 +450,10 @@ public class LdapUserGroupProvider implements UserGroupProvider {
             final List<Group> groupList = new ArrayList<>();
 
             // group dn -> user identifiers lookup
-            final Map<String, Set<String>> groupToUserIdentifierMappings = new HashMap<>();
+            final Map<String, Set<String>> groupToUserIdentifierMappings = new LinkedHashMap<>();
 
             // user dn -> user lookup
-            final Map<String, User> userLookup = new HashMap<>();
+            final Map<String, User> userLookup = new LinkedHashMap<>();
 
             if (performUserSearch) {
                 // search controls
